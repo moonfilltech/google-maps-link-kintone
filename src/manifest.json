@@ -1,0 +1,37 @@
+{
+  "manifest_version": 1,
+  "version": "0.1",
+  "type": "APP",
+  "name": {
+    "ja": "住所のGoogleマップへのリンク化",
+    "en": "Add a link to Google Maps from the address field"
+  },
+  "description": {
+    "ja": "レコード詳細画面で住所を入力した文字列1行フィールドをGoogleマップへのリンクに変換します。",
+    "en": "Make one-line string field for the address a link to Google Maps"
+  },
+  "icon": "images/pin-start@3x.png",
+  "homepage_url": {
+    "ja": "https://github.com/moonfilltech/google-maps-link-kintone",
+    "en": "https://github.com/moonfilltech/google-maps-link-kintone"
+  },
+  "desktop": {
+    "js": [
+      "js/desktop.js"
+    ]
+  },
+  "mobile": {
+    "js": [
+      "js/mobile.js"
+    ]
+  },
+  "config": {
+    "html": "html/config.html",
+    "js": [
+      "js/config.js"
+    ],
+    "css": [
+      "css/51-modern-default.css"
+    ]
+  }
+}
