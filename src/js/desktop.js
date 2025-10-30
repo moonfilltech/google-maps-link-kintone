@@ -1,5 +1,5 @@
 /*
- *
+ * 住所のGoogleマップへのリンク化
  *
  * Copyright (c) 2025 Ryo ONODERA <ryo@tetera.org>
  * All rights reserved.
@@ -19,7 +19,13 @@
   // レコード詳細画面を開いた直後の処理
   kintone.events.on('app.record.detail.show', function(event) {
     // プラグインの設定から住所を入力したフィールドコードを取得する。
-    let addr_field_code = savedConfig.settings['addr_field'];
+    let addr_field_code = '';
+    if (Object.entries(savedConfig).length > 0) {
+      addr_field_code = savedConfig.settings['addr_field'];
+    } else {
+      // 未設定の場合には、何もしないで終了する。
+      return event;
+    }
 
     // 画面の住所フィールドを取得する。
     let addr_field = kintone.app.record.getFieldElement(addr_field_code);

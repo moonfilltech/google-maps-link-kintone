@@ -1,5 +1,5 @@
 /*
- *
+ * 住所のGoogleマップへのリンク化
  *
  * Copyright (c) 2025 Ryo ONODERA <ryo@tetera.org>
  * All rights reserved.
@@ -46,12 +46,15 @@
           document.querySelector("#google-maps-link-plugin-target-field")
             .append(option_tag);
 
-          // 
-          if (value[key].code == savedConfig.settings['addr_field']) {
-            document.querySelector("#google-maps-link-plugin-target-field")
-              .value = savedConfig.settings['addr_field'];
-            document.querySelector("#google-maps-link-plugin-target-field")
-              .selected=true;
+          // 保存されている設定を読み込む。
+          //// 初回の場合には設定が保存されていないので、何もしない。
+          if (Object.entries(savedConfig).length > 0) {
+            if (value[key].code == savedConfig.settings['addr_field']) {
+              document.querySelector("#google-maps-link-plugin-target-field")
+                .value = savedConfig.settings['addr_field'];
+              document.querySelector("#google-maps-link-plugin-target-field")
+                .selected=true;
+            }
           }
         }
       });
